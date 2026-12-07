@@ -48,7 +48,7 @@ El factor PBKDF2 corresponde a la recomendación publicada por OWASP para PBKDF2
 - Pruebas unitarias, 3 de 3. Las pruebas de autenticación comprobaron la derivación, sales independientes y normalización del código.
 - Pruebas instrumentadas en Medium Phone con Android 17, 4 de 4. Incluyeron la migración 1 → 2 con registros relacionados, el CRUD existente con reapertura de Room y la prueba de cuenta única, código pendiente, recuperación, invalidación de tokens, cambio de contraseña y bloqueo temporal.
 - En el emulador se comprobó que el arranque muestra la configuración inicial, oculta la navegación administrativa y valida el formulario vacío.
-- El APK entregado corresponde a la última ejecución de la configuración `app` de Android Studio, que compiló e instaló el ajuste visual de los grupos del código.
+- La última verificación repitió las tres tareas con `--offline` y obtuvo 3 pruebas unitarias y 4 instrumentadas sin fallos. Medium Phone (2) permaneció en modo avión durante la suite instrumentada. El APK entregado salió de `assembleDebug` en esta ejecución.
 
 ### Pruebas manuales con una cuenta ficticia
 
