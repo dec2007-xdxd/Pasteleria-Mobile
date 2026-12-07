@@ -21,6 +21,8 @@ import com.example.pasteleria.ui.components.BottomNavBar
 @Composable
 fun ScreenContainer(
     configuracion: Configuracion,
+    abrirPedidos: Boolean,
+    alAbrirPedidos: () -> Unit,
     onConfiguracionChange: (Configuracion) -> Unit
 ) {
     val application = LocalContext.current.applicationContext as Application
@@ -53,6 +55,16 @@ private fun ProtectedApp(
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
+
+    LaunchedEffect(abrirPedidos) {
+        if (abrirPedidos) {
+            navController.navigate("pedidos") {
+                popUpTo("home")
+                launchSingleTop = true
+            }
+            alAbrirPedidos()
+        }
+    }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
