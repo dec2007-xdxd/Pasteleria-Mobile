@@ -20,7 +20,9 @@ import com.example.pasteleria.ui.components.*
 @Composable
 fun AjustesScreen(
     configuracion: Configuracion,
-    onConfiguracionChange: (Configuracion) -> Unit
+    onConfiguracionChange: (Configuracion) -> Unit,
+    onSecurityClick: () -> Unit,
+    onLogout: () -> Unit
 ) {
 
     var mostrarNegocio by remember {
@@ -32,6 +34,10 @@ fun AjustesScreen(
     }
 
     var mostrarRestablecer by remember {
+        mutableStateOf(false)
+    }
+
+    var mostrarCerrarSesion by remember {
         mutableStateOf(false)
     }
 
@@ -178,6 +184,23 @@ fun AjustesScreen(
                 )
             }
         }
+
+        Label(text = "Seguridad")
+
+        AjusteCard(
+            titulo = "Cambiar contraseña",
+            descripcion = "Actualiza tu clave de acceso",
+            icono = Icons.Default.Settings,
+            onClick = onSecurityClick
+        )
+
+        AjusteCard(
+            titulo = "Cerrar sesión",
+            descripcion = "Salir de la cuenta de administrador",
+            icono = Icons.Default.ArrowForward,
+            peligro = true,
+            onClick = { mostrarCerrarSesion = true }
+        )
 
         // INFORMACIÓN DE LA APLICACIÓN
 
@@ -334,6 +357,29 @@ fun AjustesScreen(
                         mostrarRestablecer = false
                     }
                 ) {
+                    Text("Cancelar")
+                }
+            }
+        )
+    }
+
+    if (mostrarCerrarSesion) {
+        AlertDialog(
+            onDismissRequest = { mostrarCerrarSesion = false },
+            title = { Text("¿Cerrar sesión?") },
+            text = {
+                Text("Volverás al inicio de sesión. Tus clientes, pedidos, rellenos y preferencias permanecerán guardados.")
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    mostrarCerrarSesion = false
+                    onLogout()
+                }) {
+                    Text("Cerrar sesión", color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { mostrarCerrarSesion = false }) {
                     Text("Cancelar")
                 }
             }

@@ -35,6 +35,7 @@ import com.example.pasteleria.ui.screen.pages.pedidos.DatosPedidos
 
 import com.example.pasteleria.ui.screen.pages.agenda.AgendaScreen
 import com.example.pasteleria.ui.screen.pages.ajustes.AjustesScreen
+import com.example.pasteleria.ui.screen.pages.ajustes.SeguridadScreen
 
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -44,7 +45,10 @@ fun NavGraph(
     navController: NavHostController,
     modifier: Modifier = Modifier,
     configuracion: Configuracion,
-    onConfiguracionChange: (Configuracion) -> Unit
+    onConfiguracionChange: (Configuracion) -> Unit,
+    authMessage: String?,
+    onChangePassword: (String, String, String) -> Unit,
+    onLogout: () -> Unit
 ) {
 
     // CONFIGURACIÓN ACTUAL
@@ -349,6 +353,12 @@ fun NavGraph(
 
                 configuracion = configuracionActual,
 
+                onSecurityClick = {
+                    navController.navigate("seguridad")
+                },
+
+                onLogout = onLogout,
+
                 onConfiguracionChange = {
                         nuevaConfiguracion ->
 
@@ -356,6 +366,14 @@ fun NavGraph(
                         nuevaConfiguracion
                     )
                 }
+            )
+        }
+
+        composable("seguridad") {
+            SeguridadScreen(
+                message = authMessage,
+                onBack = { navController.popBackStack() },
+                onSave = onChangePassword
             )
         }
     }
