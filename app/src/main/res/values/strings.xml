@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">Pasteleria</string>
+    <string name="recordatorio_pedidos_canal">Recordatorios de pedidos</string>
+    <string name="recordatorio_pedidos_titulo">Pedidos para mañana</string>
+    <plurals name="recordatorio_pedidos_mensaje">
+        <item quantity="one">Tienes un pedido pendiente de entrega.</item>
+        <item quantity="other">Tienes %d pedidos pendientes de entrega.</item>
+    </plurals>
 </resources>

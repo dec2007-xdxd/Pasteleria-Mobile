@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 
@@ -18,6 +19,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 
 import com.example.pasteleria.data.model.Configuracion
+import com.example.pasteleria.notificaciones.RecordatorioPedidos
 
 import com.example.pasteleria.ui.screen.main.HomeScreen
 import com.example.pasteleria.ui.screen.pages.PlaceholderScreen
@@ -81,6 +83,11 @@ fun NavGraph(
     val mensaje by pedidoViewModel.mensaje.collectAsState()
 
     val cargando by pedidoViewModel.cargando.collectAsState()
+
+    val appContext = LocalContext.current.applicationContext
+    LaunchedEffect(datos.pedidos) {
+        if (!datos.cargando && datos.error == null) RecordatorioPedidos.actualizar(appContext)
+    }
 
     // NAVEGACIÓN
 

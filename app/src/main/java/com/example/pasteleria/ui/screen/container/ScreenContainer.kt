@@ -13,6 +13,8 @@ import com.example.pasteleria.data.model.Configuracion
 @Composable
 fun ScreenContainer(
     configuracion: Configuracion,
+    abrirPedidos: Boolean,
+    alAbrirPedidos: () -> Unit,
     onConfiguracionChange: (Configuracion) -> Unit
 ) {
 
@@ -22,6 +24,16 @@ fun ScreenContainer(
     navController.currentBackStackEntryAsState()
 
     val currentRoute = backStackEntry?.destination?.route
+
+    LaunchedEffect(abrirPedidos) {
+        if (abrirPedidos) {
+            navController.navigate("pedidos") {
+                popUpTo("home")
+                launchSingleTop = true
+            }
+            alAbrirPedidos()
+        }
+    }
 
     Scaffold(
 
