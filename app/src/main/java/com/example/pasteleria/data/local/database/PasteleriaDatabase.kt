@@ -9,23 +9,28 @@ import androidx.room.RoomDatabase
 import com.example.pasteleria.data.local.dao.ClienteDao
 import com.example.pasteleria.data.local.dao.RellenoDao
 import com.example.pasteleria.data.local.dao.PedidoDao
+import com.example.pasteleria.data.local.dao.AdminAccountDao
 
 import com.example.pasteleria.data.local.entity.ClienteEntity
 import com.example.pasteleria.data.local.entity.RellenoEntity
 import com.example.pasteleria.data.local.entity.PedidoEntity
 import com.example.pasteleria.data.local.entity.PedidoRellenoEntity
+import com.example.pasteleria.data.local.entity.AdminAccountEntity
 
 @Database(
     entities = [
         ClienteEntity::class,
         RellenoEntity::class,
         PedidoEntity::class,
-        PedidoRellenoEntity::class
+        PedidoRellenoEntity::class,
+        AdminAccountEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class PasteleriaDatabase : RoomDatabase() {
+
+    abstract fun adminAccountDao(): AdminAccountDao
 
     abstract fun clienteDao(): ClienteDao
 
@@ -48,7 +53,7 @@ abstract class PasteleriaDatabase : RoomDatabase() {
                     context.applicationContext,
                     PasteleriaDatabase::class.java,
                     "pasteleria.db"
-                ).build().also {
+                ).addMigrations(MIGRATION_1_2).build().also {
                     INSTANCE = it
                 }
             }
