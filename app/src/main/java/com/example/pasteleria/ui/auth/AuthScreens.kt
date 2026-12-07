@@ -119,7 +119,11 @@ private fun RecoveryCodeScreen(state: AuthUiState, viewModel: AuthViewModel) {
             border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
         ) {
             Text(
-                text = state.pendingRecoveryCode ?: "No se pudo cargar el código",
+                text = state.pendingRecoveryCode
+                    ?.split('-')
+                    ?.chunked(4)
+                    ?.joinToString("\n") { groups -> groups.joinToString("-") }
+                    ?: "No se pudo cargar el código",
                 modifier = Modifier.fillMaxWidth().padding(18.dp),
                 color = MaterialTheme.colorScheme.primary,
                 style = MaterialTheme.typography.titleMedium,

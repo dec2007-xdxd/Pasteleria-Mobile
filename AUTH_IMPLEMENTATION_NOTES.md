@@ -48,7 +48,20 @@ El factor PBKDF2 corresponde a la recomendación publicada por OWASP para PBKDF2
 - Pruebas unitarias, 3 de 3. Las pruebas de autenticación comprobaron la derivación, sales independientes y normalización del código.
 - Pruebas instrumentadas en Medium Phone con Android 17, 4 de 4. Incluyeron la migración 1 → 2 con registros relacionados, el CRUD existente con reapertura de Room y la prueba de cuenta única, código pendiente, recuperación, invalidación de tokens, cambio de contraseña y bloqueo temporal.
 - En el emulador se comprobó que el arranque muestra la configuración inicial, oculta la navegación administrativa y valida el formulario vacío.
-- El APK de depuración de Gradle quedó en `app/build/outputs/apk/debug/app-debug.apk`.
+- El APK entregado corresponde a la última ejecución de la configuración `app` de Android Studio, que compiló e instaló el ajuste visual de los grupos del código.
+
+### Pruebas manuales con una cuenta ficticia
+
+- En Medium Phone (2) se completó la configuración inicial. Al detener el proceso antes de confirmar el código y volver a ejecutar la app, apareció el mismo código pendiente. La confirmación llevó al inicio de sesión.
+- Se comprobó que el icono muestra y vuelve a ocultar la contraseña, y que los grupos del código se muestran completos en dos líneas.
+- Con modo avión activo y Wi-Fi y datos móviles apagados, la contraseña correcta abrió el panel y la incorrecta mostró el mensaje de error.
+- Al detener y volver a ejecutar la app sin «Recordar mi sesión», apareció el login. Con la casilla activada se restauró el acceso después de detener el proceso y después de reiniciar Android. El modo oscuro se conservó.
+
+- Se probó «Restablecer preferencias» con la cuenta ficticia. Al cerrar la sesión, la app regresó al login con el tema seleccionado. Atrás salió al lanzador y al reabrir se siguieron solicitando credenciales.
+- En modo avión y con tema oscuro, un código válido abrió el formulario de nueva contraseña. La rotación del código, el rechazo del anterior y la invalidación de tokens se comprobaron con la prueba instrumentada.
+
+- Se registró un cliente ficticio en modo avión. La interfaz pidió confirmación antes de eliminarlo y «Cancelar» conservó el registro. La eliminación efectiva de clientes, rellenos y pedidos se comprobó con la prueba instrumentada de CRUD.
+- En una sesión sin recordar, minimizar la app y reanudarla devolvió a la misma pantalla de Clientes con la sesión activa.
 
 ## Alcance de la protección
 
