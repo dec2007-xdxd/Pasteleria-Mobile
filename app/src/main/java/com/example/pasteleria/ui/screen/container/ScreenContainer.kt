@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -34,6 +35,8 @@ fun ScreenContainer(
     if (authState.page == AuthPage.AUTHENTICATED) {
         ProtectedApp(
             configuracion = configuracion,
+            abrirPedidos = abrirPedidos,
+            alAbrirPedidos = alAbrirPedidos,
             onConfiguracionChange = onConfiguracionChange,
             authMessage = authState.message,
             onChangePassword = authViewModel::changePassword,
@@ -47,6 +50,8 @@ fun ScreenContainer(
 @Composable
 private fun ProtectedApp(
     configuracion: Configuracion,
+    abrirPedidos: Boolean,
+    alAbrirPedidos: () -> Unit,
     onConfiguracionChange: (Configuracion) -> Unit,
     authMessage: String?,
     onChangePassword: (String, String, String) -> Unit,
